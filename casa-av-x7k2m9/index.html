@@ -367,6 +367,18 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   $("saluto").textContent = ospite ? "Ciao " + ospite.nome + "!" : "Ciao!";
   if (g==="p") $("sotto-saluto").textContent = "8 domande su Antonio e Valentina, poi una sorpresa per voi 🎄";
   function tu(s,p){return g==="p"?p:s;}
+
+  // ---------- registro dei risultati (solo sul sito pubblicato) ----------
+  var partita = Math.random().toString(36).slice(2,10), primiColpi = 0;
+  function registra(dati){
+    try{
+      if(location.protocol.indexOf("http")!==0 || /github\.io$/.test(location.hostname)) return;
+      dati.ospite = ospite ? chiave : "anonimo"; dati.partita = partita;
+      var s = JSON.stringify(dati);
+      if(navigator.sendBeacon && navigator.sendBeacon("/api/esito", s)) return;
+      if(window.fetch) fetch("/api/esito", {method:"POST", body:s, keepalive:true});
+    }catch(e){}
+  }
   if (g==="p") $("psst").textContent = "❄️ Psst: toccate la neve sullo sfondo!";
 
   // ---------- pupazzo di neve ----------
@@ -554,7 +566,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
     h+='</div><div class="amico"><span id="pz-q">'+pupazzo("pz-q-svg")+'</span><div class="fumetto" id="aiuto">'+tu("Tocca la risposta giusta 👆","Toccate la risposta giusta 👆")+'</div></div>';
     h+='<div class="bravo" id="bravo"><div class="grande">⭐</div><h2>'+p.ok+'</h2><button class="btn oro" id="avanti">Avanti ▶</button></div>';
     c.innerHTML=h; mostra("s-prova");
-    var errori=0, finita=false, bt=c.querySelectorAll(".risp");
+    var errori=0, finita=false, tentativi=[], bt=c.querySelectorAll(".risp");
     function aiutino(){ return "💡 "+p.aiuto+(errori>=2 ? " "+tu("Guarda quella che brilla ✨","Guardate quella che brilla ✨") : ""); }
     $("pz-q").addEventListener("click", function(){
       anima($("pz-q-svg"),"salta"); var cc=centro(this); spruzzo(cc[0],cc[1],16); tin();
@@ -563,8 +575,12 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
     });
     for(var q=0;q<bt.length;q++) bt[q].addEventListener("click", function(){
       var k=+this.getAttribute("data-k");
+      if(finita) return;
+      tentativi.push(p.risposte[k]);
       if(k===p.giusta){
         finita=true;
+        if(errori===0) primiColpi++;
+        registra({tipo:"domanda", domanda:i+1, tentativi:tentativi, giusta:p.risposte[p.giusta], primoColpo:errori===0});
         var cb=centro(this); spruzzo(cb[0], cb[1], lowEnd?18:34, true);
         for(var z=0;z<bt.length;z++) bt[z].style.display="none";
         parla($("aiuto"), fg("Bravo! 🎉","Brava! 🎉","Bravi! 🎉","Bravo! 🎉"));
@@ -596,6 +612,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   var aperta=false;
   function apriPorta(){
     if(aperta) return; aperta=true;
+    registra({tipo:"fine", giusta:primiColpi+" su "+NSTELLE, primoColpo:primiColpi===NSTELLE});
     var v=$("vano"); if(lowEnd) v.classList.add("semplice");
     v.classList.add("aperta"); campanello();
     fatte=PROVE.length; disegnaStelle();
