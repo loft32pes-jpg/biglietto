@@ -310,7 +310,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 
   // ---------- ospite ----------
   function param(n){var m=new RegExp("[?&]"+n+"=([^&#]*)").exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g," ")):"";}
-  var chiave = param("o").toLowerCase();
+  var chiave = (window.OSPITE_FISSO || param("o")).toLowerCase();
   var ospite = OSPITI[chiave] || null;
   var g = ospite ? ospite.g : "x";
   function fg(m,f,p,x){return g==="m"?m:g==="f"?f:g==="p"?p:(x||m+"/"+f.slice(-1));}
@@ -491,7 +491,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   function disegnaInvito(){
     var nome = ospite ? ospite.nome : "";
     var titolo = nome ? nome + ", " + fg("hai vinto!","hai vinto!","avete vinto!") : "Hai vinto!";
-    var frase = fg("Sei invitato","Sei invitata","Siete invitati","Sei invitato/a") + " al nostro primo pranzo di Natale in casa nuova!";
+    var frase = fg("Sei invitato","Sei invitata","Siete invitati","Sei invitato/a") + " al nostro primo pranzo natalizio in casa nuova!";
     var h='<h1>'+titolo+' 🎉</h1><p class="frase">'+frase+'</p>';
     h+='<ul class="info">'+
       '<li><span class="ic">📅</span><span><b>Martedì 8 dicembre</b><br>alle ore <b>13:00</b></span></li>'+
@@ -499,7 +499,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
       '</ul>';
     h+='<a class="btn verde" href="https://www.google.com/maps/search/?api=1&query=Via+San+Paolo+74+10141+Torino" target="_blank" rel="noopener">📍 Apri in Maps</a>';
     h+='<div><p class="sotto" style="text-align:center;margin:0 0 8px">Mancano</p><div class="countdown" id="cd"></div></div>';
-    h+='<img class="illustrazione" src="img/tavola-alto.svg" width="400" height="300" alt="La tavola di Natale apparecchiata, con il festone di pino e le candele accese">';
+    h+='<img class="illustrazione" src="img/torino.svg" width="400" height="300" alt="Torino di notte sotto la neve, con la Mole e la nostra casa al 74 con la finestra illuminata">';
     if(FOTO.length){
       h+='<div class="galleria"><div class="track" id="track">';
       for(var i=0;i<FOTO.length;i++) h+='<img src="'+FOTO[i].src+'" alt="'+FOTO[i].alt+'" loading="lazy" decoding="async">';
@@ -539,7 +539,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
       "DTSTART;TZID=Europe/Rome:20261208T130000","DTEND;TZID=Europe/Rome:20261208T170000",
       "SUMMARY:Pranzo da Antonio e Valentina 🎄",
       "LOCATION:Via San Paolo 74\\, Torino (4° piano\\, citofono Trentadue)",
-      "DESCRIPTION:Primo pranzo di Natale in casa nuova!",
+      "DESCRIPTION:Primo pranzo natalizio in casa nuova!",
       "BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Pranzo da Antonio e Valentina","END:VALARM",
       "END:VEVENT","END:VCALENDAR"].join("\r\n");
   }

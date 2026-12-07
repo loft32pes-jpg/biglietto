@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300"><style>
+.tw{animation:tw 2.4s ease-in-out infinite}.t2{animation-delay:.8s}.t3{animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+ <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F2A3D"/><stop offset="1" stop-color="#1F4D3A"/></linearGradient>
+ <radialGradient id="luna"><stop offset="0" stop-color="#FFF8EC"/><stop offset=".6" stop-color="#FFF1C9" stop-opacity=".5"/><stop offset="1" stop-color="#FFF1C9" stop-opacity="0"/></radialGradient>
+ <linearGradient id="fin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A8"/><stop offset="1" stop-color="#E9B949"/></linearGradient>
+</defs>
+<rect width="400" height="300" rx="18" fill="url(#cielo)"/>
+<circle cx="236" cy="52" r="40" fill="url(#luna)"/><circle cx="236" cy="52" r="14" fill="#FFF8EC"/>
+<g fill="#fff"><circle class="tw t1" cx="0" cy="53.6" r="0.9"/><circle class="tw t2" cx="18.1" cy="103.3" r="1"/><circle class="tw t3" cx="207" cy="56.1" r="1.1"/><circle class="tw t1" cx="112.6" cy="26.2" r="1.4"/><circle class="tw t2" cx="56.2" cy="45.6" r="1.2"/><circle class="tw t3" cx="330.7" cy="45.9" r="0.7"/><circle class="tw t1" cx="87" cy="88.2" r="1.3"/><circle class="tw t2" cx="221.8" cy="57.4" r="0.9"/><circle class="tw t3" cx="123.1" cy="95.5" r="0.6"/><circle class="tw t1" cx="77.2" cy="69.1" r="1.4"/><circle class="tw t2" cx="5.4" cy="46.1" r="1.6"/><circle class="tw t3" cx="208.8" cy="11.6" r="1.3"/><circle class="tw t1" cx="383.6" cy="38.5" r="1.6"/><circle class="tw t2" cx="7.5" cy="86.1" r="1.5"/><circle class="tw t3" cx="379.7" cy="34.4" r="0.8"/><circle class="tw t1" cx="319.8" cy="113.8" r="1.4"/><circle class="tw t2" cx="399.9" cy="96.1" r="1.1"/><circle class="tw t3" cx="102" cy="73.9" r="0.6"/><circle class="tw t1" cx="380.8" cy="99.8" r="1"/><circle class="tw t2" cx="349.7" cy="0.2" r="1.3"/><circle class="tw t3" cx="380.5" cy="66" r="1.3"/><circle class="tw t1" cx="203.7" cy="102.4" r="1.1"/><circle class="tw t2" cx="371" cy="119.8" r="1.1"/><circle class="tw t3" cx="324.5" cy="60.9" r="0.8"/><circle class="tw t1" cx="19.2" cy="6.2" r="1.5"/><circle class="tw t2" cx="43.6" cy="42.1" r="1.2"/></g>
+<!-- skyline lontano -->
+<path d="M0 214 V188 H22 V176 H48 V192 H70 V170 H96 V184 H118 V196 H150 V214 Z M250 214 V190 H272 V172 H300 V186 H330 V166 H356 V182 H380 V176 H400 V214 Z" fill="#163828" opacity=".85"/>
+<!-- Mole Antonelliana -->
+<g transform="translate(128,0)">
+<g fill="#22394A" stroke="#2F4E63" stroke-width="1">
+ <rect x="172" y="176" width="56" height="40"/>
+ <path d="M168 176 H232 V170 H168 Z"/>
+ <path d="M176 170 Q178 116 200 104 Q222 116 224 170 Z"/>
+ <rect x="192" y="88" width="16" height="16"/>
+ <path d="M190 88 H210 L200 78 Z"/>
+ <path d="M198.6 78 L200 18 L201.4 78 Z"/>
+</g>
+<g fill="#FFD36B" opacity=".9"><rect x="178" y="184" width="4" height="8"/><rect x="188" y="184" width="4" height="8"/><rect x="208" y="184" width="4" height="8"/><rect x="218" y="184" width="4" height="8"/></g>
+<circle class="tw" cx="200" cy="18" r="2.5" fill="#FFE7A8"/>
+</g>
+<!-- palazzi in primo piano -->
+<rect x="18" y="196" width="92" height="104" fill="#2B4A3E"/>
+<rect x="276" y="200" width="106" height="100" fill="#2B4A3E"/>
+<!-- la nostra casa -->
+<rect x="112" y="150" width="162" height="150" fill="#F4E6CC"/>
+<path d="M106 152 H280 L270 140 H116 Z" fill="#fff"/>
+<g><rect x="126" y="166" width="22" height="22" rx="2" fill="#5B6B74" opacity="0.85"/><rect x="123" y="163" width="28" height="4" rx="2" fill="#fff"/><rect x="164" y="166" width="22" height="22" rx="2" fill="url(#fin)" opacity="1"/><rect x="161" y="163" width="28" height="4" rx="2" fill="#fff"/><path d="M175 170 L181 184 H169 Z" fill="#1F4D3A"/><circle class="tw" cx="173" cy="178" r="1.3" fill="#B3262E"/><circle class="tw t2" cx="177" cy="181" r="1.3" fill="#C9A24A"/><rect x="202" y="166" width="22" height="22" rx="2" fill="#FFD36B" opacity="0.85"/><rect x="199" y="163" width="28" height="4" rx="2" fill="#fff"/><rect x="240" y="166" width="22" height="22" rx="2" fill="#5B6B74" opacity="0.85"/><rect x="237" y="163" width="28" height="4" rx="2" fill="#fff"/><rect x="126" y="200" width="22" height="22" rx="2" fill="#5B6B74" opacity="0.85"/><rect x="123" y="197" width="28" height="4" rx="2" fill="#fff"/><rect x="164" y="200" width="22" height="22" rx="2" fill="#5B6B74" opacity="0.85"/><rect x="161" y="197" width="28" height="4" rx="2" fill="#fff"/><rect x="202" y="200" width="22" height="22" rx="2" fill="#FFD36B" opacity="0.85"/><rect x="199" y="197" width="28" height="4" rx="2" fill="#fff"/><rect x="240" y="200" width="22" height="22" rx="2" fill="#FFD36B" opacity="0.85"/><rect x="237" y="197" width="28" height="4" rx="2" fill="#fff"/><rect x="126" y="234" width="22" height="22" rx="2" fill="#FFD36B" opacity="0.85"/><rect x="123" y="231" width="28" height="4" rx="2" fill="#fff"/><rect x="240" y="234" width="22" height="22" rx="2" fill="#5B6B74" opacity="0.85"/><rect x="237" y="231" width="28" height="4" rx="2" fill="#fff"/></g>
+<path d="M164 300 V266 Q193 248 222 266 V300 Z" fill="#1F4D3A"/>
+<circle cx="193" cy="272" r="9" fill="none" stroke="#2E6B52" stroke-width="5"/><circle cx="193" cy="281" r="2" fill="#B3262E"/>
+<rect x="179" y="243" width="28" height="14" rx="3" fill="#FFF8EC"/><text x="193" y="254" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="11" fill="#B3262E">74</text>
+<path d="M0 286 Q100 274 200 284 T400 280 V300 H0 Z" fill="#fff"/>
+<g fill="#fff" opacity=".85"><circle cx="391.8" cy="298.2" r="2.2"/><circle cx="226.1" cy="110.9" r="2.4"/><circle cx="258.4" cy="150.7" r="1.4"/><circle cx="213.2" cy="77" r="2.5"/><circle cx="227.7" cy="273.1" r="1.1"/><circle cx="63.7" cy="288.5" r="2"/><circle cx="115.3" cy="247.9" r="1.5"/><circle cx="351.6" cy="145" r="1.7"/><circle cx="92.5" cy="30.1" r="2.2"/><circle cx="349.3" cy="78.7" r="2.2"/><circle cx="136.1" cy="258.5" r="1.6"/><circle cx="0.4" cy="6.1" r="0.9"/><circle cx="222.9" cy="88.7" r="2.3"/><circle cx="126.7" cy="191.7" r="2.6"/><circle cx="197.2" cy="227.1" r="1.1"/><circle cx="261.5" cy="148.4" r="1.2"/><circle cx="106" cy="149.1" r="1.9"/><circle cx="183.6" cy="90.4" r="1.7"/><circle cx="203.8" cy="35.3" r="1.9"/><circle cx="326.5" cy="148.9" r="1.8"/><circle cx="85.6" cy="232" r="1.5"/><circle cx="41.7" cy="171.6" r="1.5"/><circle cx="78.9" cy="153.5" r="2.5"/><circle cx="157.5" cy="49.1" r="2.3"/><circle cx="333.5" cy="217.9" r="1.2"/><circle cx="113" cy="70.7" r="1.4"/><circle cx="367.4" cy="207.4" r="1.8"/><circle cx="168.9" cy="154" r="1.6"/><circle cx="296.9" cy="4.2" r="2.2"/><circle cx="312.7" cy="5.6" r="2.2"/><circle cx="194.5" cy="184.4" r="0.8"/><circle cx="337.9" cy="292.6" r="2.4"/><circle cx="99.4" cy="50.4" r="1.5"/><circle cx="190.2" cy="299.4" r="2.2"/><circle cx="187.8" cy="55.2" r="1.8"/><circle cx="241.7" cy="298" r="1.4"/><circle cx="33.9" cy="139.5" r="2.5"/><circle cx="333.1" cy="21.5" r="1.8"/><circle cx="289.7" cy="257.6" r="1.7"/><circle cx="145.6" cy="54.7" r="2.4"/></g>
+<text x="20" y="44" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" font-size="24" fill="#E8D29A">Vi aspettiamo</text>
+<text x="20" y="70" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="17" fill="#FFF8EC">in Via San Paolo 74</text>
+</svg>
