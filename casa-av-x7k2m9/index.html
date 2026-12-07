@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="theme-color" content="#1F4D3A">
-<title>Una sorpresa per te 🎄</title>
-<meta name="description" content="Un piccolo gioco di Natale: completalo e scopri la sorpresa.">
+<title>C'è un invito speciale per te 🎄</title>
+<meta name="description" content="Un pranzo speciale ti aspetta: gioca e scopri l'invito.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Una sorpresa di Natale per te 🎄">
-<meta property="og:description" content="Gioca alla casetta dell'Avvento e scopri la sorpresa.">
-<meta property="og:image" content="https://loft32pes-jpg.github.io/biglietto/casa-av-x7k2m9/img/anteprima-tavola.jpg">
+<meta property="og:title" content="C'è un invito speciale per te 🎄">
+<meta property="og:description" content="Un pranzo speciale ti aspetta: gioca e scopri l'invito.">
+<meta property="og:image" content="https://loft32pes-jpg.github.io/biglietto/casa-av-x7k2m9/img/anteprima-invito.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://loft32pes-jpg.github.io/biglietto/casa-av-x7k2m9/">
@@ -172,7 +172,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 <main class="app">
   <div class="top">
     <div class="stelle" id="stelle" aria-label="Progressi"></div>
-    <button class="suono" id="suono" aria-pressed="false" aria-label="Suoni spenti">🔕</button>
+    <button class="suono" id="suono" aria-pressed="false" aria-label="Musica spenta">🔇</button>
   </div>
 
   <!-- INTRO -->
@@ -319,27 +319,76 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   $("saluto").textContent = ospite ? "Ciao " + ospite.nome + "!" : "Ciao!";
   if (g==="p") $("sotto-saluto").textContent = "Giocate per scoprire una sorpresa 🎄";
 
-  // ---------- suono ----------
-  var suonoOn = false, ac = null;
+  // ---------- suono e musica ----------
+  // Melodia tradizionale di pubblico dominio (Jingle Bells, 1857), suonata in sintesi con WebAudio.
+  var suonoOn = false, sceltoSpento = false, ac = null, master = null, timerMusica = null, prossimaNota = 0, idx = 0;
+  var F = {C3:130.81,D3:146.83,F3:174.61,G3:196,A3:220,B3:246.94,C4:261.63,E4:329.63,G4:392,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+  var MELODIA = [ // [nota, battiti]
+    ["E5",1],["E5",1],["E5",2], ["E5",1],["E5",1],["E5",2], ["E5",1],["G5",1],["C5",1.5],["D5",.5], ["E5",4],
+    ["F5",1],["F5",1],["F5",1.5],["F5",.5], ["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5], ["E5",1],["D5",1],["D5",1],["E5",1], ["D5",2],["G5",2],
+    ["E5",1],["E5",1],["E5",2], ["E5",1],["E5",1],["E5",2], ["E5",1],["G5",1],["C5",1.5],["D5",.5], ["E5",4],
+    ["F5",1],["F5",1],["F5",1.5],["F5",.5], ["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5], ["G5",1],["G5",1],["F5",1],["D5",1], ["C5",4],
+    [null,4]
+  ];
+  var BASSI = ["C3","C3","C3","C3","F3","C3","G3","G3","C3","C3","C3","C3","F3","C3","G3","C3","C3"];
+  var BATTITO = 0.42;
+  function audio(){
+    if(!ac){ ac = new (window.AudioContext||window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = 0.9; master.connect(ac.destination); }
+    if (ac.state==="suspended") ac.resume();
+    return ac;
+  }
+  function campana(freq, t, vol, durata){
+    [[1,1],[2,.35],[3.01,.12]].forEach(function(h){
+      var o=ac.createOscillator(), v=ac.createGain();
+      o.type="sine"; o.frequency.value=freq*h[0];
+      v.gain.setValueAtTime(0.0001,t); v.gain.exponentialRampToValueAtTime(vol*h[1],t+0.012); v.gain.exponentialRampToValueAtTime(0.0001,t+durata);
+      o.connect(v); v.connect(master); o.start(t); o.stop(t+durata+0.05);
+    });
+  }
+  function basso(freq, t){
+    var o=ac.createOscillator(), v=ac.createGain();
+    o.type="triangle"; o.frequency.value=freq;
+    v.gain.setValueAtTime(0.0001,t); v.gain.exponentialRampToValueAtTime(0.07,t+0.02); v.gain.exponentialRampToValueAtTime(0.0001,t+BATTITO*1.8);
+    o.connect(v); v.connect(master); o.start(t); o.stop(t+BATTITO*2);
+  }
+  var battutaCorr = 0, battiti = 0;
+  function programma(){
+    if(!suonoOn) return;
+    while(prossimaNota < ac.currentTime + 0.6){
+      var n = MELODIA[idx];
+      if(n[0]) campana(F[n[0]], prossimaNota, 0.07, Math.max(0.6, n[1]*BATTITO*1.6));
+      // basso su battito 1 e 3 di ogni battuta
+      var inizio = battiti, fine = battiti + n[1];
+      for(var b=Math.ceil(inizio); b<fine; b++){ if(b%2===0){ var bar=Math.floor(b/4)%BASSI.length; var nota=BASSI[bar]; basso(F[nota]*(b%4===2?1.5:1), prossimaNota+(b-inizio)*BATTITO); } }
+      battiti = fine;
+      prossimaNota += n[1]*BATTITO;
+      idx++; if(idx>=MELODIA.length){ idx=0; battiti=0; }
+    }
+    timerMusica = setTimeout(programma, 150);
+  }
+  function avviaMusica(){
+    try{ audio(); clearTimeout(timerMusica); prossimaNota = ac.currentTime + 0.15; programma(); }catch(e){}
+  }
+  function fermaMusica(){ clearTimeout(timerMusica); timerMusica=null; idx=0; battiti=0; }
+  function aggiornaBottone(){
+    var b=$("suono");
+    b.setAttribute("aria-pressed", suonoOn);
+    b.textContent = suonoOn ? "🎵" : "🔇";
+    b.setAttribute("aria-label", suonoOn ? "Musica accesa" : "Musica spenta");
+  }
+  function accendi(){ suonoOn=true; aggiornaBottone(); avviaMusica(); }
   $("suono").addEventListener("click", function(){
-    suonoOn = !suonoOn;
-    this.setAttribute("aria-pressed", suonoOn);
-    this.textContent = suonoOn ? "🔔" : "🔕";
-    this.setAttribute("aria-label", suonoOn ? "Suoni accesi" : "Suoni spenti");
-    if (suonoOn) campanello();
+    if(suonoOn){ suonoOn=false; sceltoSpento=true; fermaMusica(); aggiornaBottone(); }
+    else { sceltoSpento=false; accendi(); }
+  });
+  document.addEventListener("visibilitychange", function(){
+    if(!ac) return;
+    if(document.hidden){ fermaMusica(); ac.suspend && ac.suspend(); }
+    else if(suonoOn){ ac.resume && ac.resume(); avviaMusica(); }
   });
   function campanello(){
-    if(!suonoOn) return;
-    try{
-      ac = ac || new (window.AudioContext||window.webkitAudioContext)();
-      if (ac.state==="suspended") ac.resume();
-      [1318.5,1760,2093].forEach(function(f,i){
-        var o=ac.createOscillator(), v=ac.createGain(), t=ac.currentTime+i*0.09;
-        o.type="sine"; o.frequency.value=f;
-        v.gain.setValueAtTime(0.0001,t); v.gain.exponentialRampToValueAtTime(0.25,t+0.01); v.gain.exponentialRampToValueAtTime(0.0001,t+0.9);
-        o.connect(v); v.connect(ac.destination); o.start(t); o.stop(t+0.95);
-      });
-    }catch(e){}
+    if(!suonoOn || !ac) return;
+    try{ var t=ac.currentTime; [1318.5,1760,2093].forEach(function(f,i){ campana(f, t+i*0.09, 0.12, 0.9); }); }catch(e){}
   }
   function bzz(){ try{ if(navigator.vibrate) navigator.vibrate(70);}catch(e){} }
 
@@ -423,7 +472,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   }
   function tornaCasa(){ disegnaCasa(); mostra("s-casa"); }
 
-  $("inizia").addEventListener("click", function(){ campanello(); disegnaCasa(); mostra("s-casa"); });
+  $("inizia").addEventListener("click", function(){ if(!sceltoSpento && !suonoOn) accendi(); disegnaCasa(); mostra("s-casa"); });
 
   // ---------- porta ----------
   var lowEnd = (navigator.hardwareConcurrency||4) <= 2;
@@ -450,7 +499,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
       '</ul>';
     h+='<a class="btn verde" href="https://www.google.com/maps/search/?api=1&query=Via+San+Paolo+74+10141+Torino" target="_blank" rel="noopener">📍 Apri in Maps</a>';
     h+='<div><p class="sotto" style="text-align:center;margin:0 0 8px">Mancano</p><div class="countdown" id="cd"></div></div>';
-    h+='<img class="illustrazione" src="img/tavola.svg" width="400" height="300" alt="La nostra tavola di Natale apparecchiata, con il panettone a sorpresa e un pupazzo di neve alla finestra">';
+    h+='<img class="illustrazione" src="img/tavola-alto.svg" width="400" height="300" alt="La tavola di Natale apparecchiata, con il festone di pino e le candele accese">';
     if(FOTO.length){
       h+='<div class="galleria"><div class="track" id="track">';
       for(var i=0;i<FOTO.length;i++) h+='<img src="'+FOTO[i].src+'" alt="'+FOTO[i].alt+'" loading="lazy" decoding="async">';
