@@ -203,7 +203,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
         </g>
       </svg>
       <h1 id="saluto">Ciao!</h1>
-      <p id="sotto-saluto">Gioca per scoprire una sorpresa 🎄</p>
+      <p id="sotto-saluto">8 domande su Antonio e Valentina, poi una sorpresa 🎄</p>
       <button class="btn" id="inizia">Inizia ▶</button>
     </div>
   </section>
@@ -282,11 +282,11 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   var PROVE = [
     {tipo:"quiz", domanda:"Che cosa hanno studiato Antonio e Valentina?", icona:"🎓",
       risposte:["📈 Economia","📊 Ingegneria gestionale","⚙️ Ingegneria meccanica"], giusta:1,
-      aiuto:"Aiutino: è un'ingegneria, ma si parla anche di aziende 📊", ok:"Esatto! In questa casa abitano due ingegneri gestionali 📐"},
-    {tipo:"quiz", domanda:"Dove ci siamo conosciuti?", icona:"💞",
-      risposte:["🚆 Su un treno per Pescara","🎓 Alla nostra laurea triennale","☕ In un bar di Torino"], giusta:1,
+      aiuto:"Aiutino: è un'ingegneria, ma si parla anche di aziende 📊", ok:"Esatto! Sono due ingegneri gestionali 📐"},
+    {tipo:"quiz", domanda:"Dove si sono conosciuti Antonio e Valentina?", icona:"💞",
+      risposte:["🚆 Su un treno per Pescara","🎓 Alla loro laurea triennale","☕ In un bar di Torino"], giusta:1,
       aiuto:"Aiutino: c'era una corona d'alloro 🌿", ok:"Proprio così! Alla laurea triennale 🎓"},
-    {tipo:"quiz", domanda:"Da quando stiamo insieme?", icona:"❤️",
+    {tipo:"quiz", domanda:"Da quando stanno insieme Antonio e Valentina?", icona:"❤️",
       risposte:["14 febbraio 2023","24 marzo 2022","24 febbraio 2023"], giusta:2,
       aiuto:"Aiutino: non a San Valentino, ma dieci giorni dopo 😉", ok:"Dal 24 febbraio 2023 ❤️"},
     {tipo:"quiz", domanda:"Di dove è Antonio?", icona:"🌊",
@@ -298,12 +298,12 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
     {tipo:"quiz", domanda:"Dove lavora Antonio?", icona:"🚀",
       risposte:["🏦 In banca","🎅 Nella fabbrica di Babbo Natale","🚀 All'incubatore del Politecnico (I3P)"], giusta:2,
       aiuto:"Aiutino: aiuta le startup a crescere", ok:"Esatto! All'I3P, l'incubatore del Politecnico 🚀"},
-    {tipo:"quiz", domanda:"Che viaggio facciamo la settimana prossima?", icona:"✈️",
+    {tipo:"quiz", domanda:"Dove vanno in viaggio Antonio e Valentina la settimana prossima?", icona:"✈️",
       risposte:["Stoccolma","Bratislava","Copenaghen"], giusta:1,
-      aiuto:"Aiutino: è la capitale della Slovacchia", ok:"Si va a Bratislava! ✈️"},
-    {tipo:"quiz", domanda:"Quanti metri quadri è la nostra casa?", icona:"🏠",
+      aiuto:"Aiutino: è la capitale della Slovacchia", ok:"Sì, Bratislava! ✈️"},
+    {tipo:"quiz", domanda:"Quanti metri quadri ha la casa nuova di Antonio e Valentina?", icona:"🏠",
       risposte:["45 m²","52 m²","60 m²"], giusta:1,
-      aiuto:"Aiutino: poco più di 50", ok:"52 m², piccola ma tutta nostra 🏠"},
+      aiuto:"Aiutino: poco più di 50", ok:"52 m², piccola ma accogliente 🏠"},
     {tipo:"porta"}
   ];
   var NSTELLE = 8;
@@ -317,7 +317,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 
   var $ = function(id){return document.getElementById(id);};
   $("saluto").textContent = ospite ? "Ciao " + ospite.nome + "!" : "Ciao!";
-  if (g==="p") $("sotto-saluto").textContent = "Giocate per scoprire una sorpresa 🎄";
+  if (g==="p") $("sotto-saluto").textContent = "8 domande su Antonio e Valentina, poi una sorpresa per voi 🎄";
 
   // ---------- suono e musica ----------
   // Melodia tradizionale di pubblico dominio (Jingle Bells, 1857), suonata in sintesi con WebAudio.
@@ -499,7 +499,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
       '</ul>';
     h+='<a class="btn verde" href="https://www.google.com/maps/search/?api=1&query=Via+San+Paolo+74+10141+Torino" target="_blank" rel="noopener">📍 Apri in Maps</a>';
     h+='<div><p class="sotto" style="text-align:center;margin:0 0 8px">Mancano</p><div class="countdown" id="cd"></div></div>';
-    h+='<img class="illustrazione" src="img/torino.svg" width="400" height="300" alt="Torino di notte sotto la neve, con la Mole e la nostra casa al 74 con la finestra illuminata">';
+    h+='<img class="illustrazione" src="img/finestra.svg" width="400" height="300" alt="La finestra di casa nostra sotto la neve: dentro la tavola apparecchiata con le candele e l’albero di Natale illuminato">';
     if(FOTO.length){
       h+='<div class="galleria"><div class="track" id="track">';
       for(var i=0;i<FOTO.length;i++) h+='<img src="'+FOTO[i].src+'" alt="'+FOTO[i].alt+'" loading="lazy" decoding="async">';
