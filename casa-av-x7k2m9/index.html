@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Una sorpresa di Natale per te 🎄">
 <meta property="og:description" content="Gioca alla casetta dell'Avvento e scopri la sorpresa.">
-<meta property="og:image" content="https://loft32pes-jpg.github.io/biglietto/casa-av-x7k2m9/img/anteprima.jpg">
+<meta property="og:image" content="https://loft32pes-jpg.github.io/biglietto/casa-av-x7k2m9/img/anteprima-tavola.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://loft32pes-jpg.github.io/biglietto/casa-av-x7k2m9/">
@@ -143,6 +143,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 .galleria img{flex:0 0 100%;width:100%;height:58vh;max-height:460px;object-fit:cover;scroll-snap-align:center;display:block}
 .freccia{position:absolute;top:50%;margin-top:-30px;width:60px;height:60px;border-radius:50%;border:0;background:rgba(255,248,236,.92);font-size:30px;color:var(--verde);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .freccia.sx{left:8px}.freccia.dx{right:8px}
+.illustrazione{display:block;width:100%;height:auto;border-radius:18px;border:3px solid var(--oro)}
 .firma{text-align:center;font-family:Fraunces,Georgia,serif;font-size:26px;color:var(--verde);margin:4px 0 0}
 .menu{text-align:center;background:#FFF1C9;border-radius:14px;padding:12px;font-size:21px}
 #coriandoli{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
@@ -260,12 +261,6 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 </main>
 
 <script>
-window.FOTO_CASA=[{src:"img/albero.webp",alt:"Il nostro albero di Natale in salotto"},{src:"img/cima.webp",alt:"La cima dell'albero con il cappello di Babbo Natale"}];
-window.ZOOM_FOTO={src:"img/dettaglio.webp",piena:"img/albero.webp",domanda:"Guarda bene: che animale si nasconde a casa nostra?",
-  risposte:["🦌 Una renna","🐈 Un gatto","🐧 Un pinguino"],giusta:0,aiuto:"Aiutino: tira la slitta di Babbo Natale 🛷",
-  ok:"Una renna! È appesa al nostro albero 🎄"};
-</script>
-<script>
 (function(){
   "use strict";
   // ---------- dati ----------
@@ -286,8 +281,8 @@ window.ZOOM_FOTO={src:"img/dettaglio.webp",piena:"img/albero.webp",domanda:"Guar
 
   var PROVE = [
     {tipo:"quiz", domanda:"Che cosa hanno studiato Antonio e Valentina?", icona:"🎓",
-      risposte:["📊 Ingegneria gestionale","🩺 Medicina","⚖️ Giurisprudenza"], giusta:0,
-      aiuto:"Aiutino: tutti e due al Politecnico, tra numeri e aziende", ok:"Esatto! In questa casa abitano due ingegneri gestionali 📐"},
+      risposte:["📈 Economia","📊 Ingegneria gestionale","⚙️ Ingegneria meccanica"], giusta:1,
+      aiuto:"Aiutino: è un'ingegneria, ma si parla anche di aziende 📊", ok:"Esatto! In questa casa abitano due ingegneri gestionali 📐"},
     {tipo:"quiz", domanda:"Dove ci siamo conosciuti?", icona:"💞",
       risposte:["🚆 Su un treno per Pescara","🎓 Alla nostra laurea triennale","☕ In un bar di Torino"], giusta:1,
       aiuto:"Aiutino: c'era una corona d'alloro 🌿", ok:"Proprio così! Alla laurea triennale 🎓"},
@@ -455,6 +450,7 @@ window.ZOOM_FOTO={src:"img/dettaglio.webp",piena:"img/albero.webp",domanda:"Guar
       '</ul>';
     h+='<a class="btn verde" href="https://www.google.com/maps/search/?api=1&query=Via+San+Paolo+74+10141+Torino" target="_blank" rel="noopener">📍 Apri in Maps</a>';
     h+='<div><p class="sotto" style="text-align:center;margin:0 0 8px">Mancano</p><div class="countdown" id="cd"></div></div>';
+    h+='<img class="illustrazione" src="img/tavola.svg" width="400" height="300" alt="La nostra tavola di Natale apparecchiata, con il panettone a sorpresa e un pupazzo di neve alla finestra">';
     if(FOTO.length){
       h+='<div class="galleria"><div class="track" id="track">';
       for(var i=0;i<FOTO.length;i++) h+='<img src="'+FOTO[i].src+'" alt="'+FOTO[i].alt+'" loading="lazy" decoding="async">';
