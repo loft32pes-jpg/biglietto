@@ -161,6 +161,40 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 .carta::before,.invito::before{content:"❄️";position:absolute;top:-16px;left:14px;font-size:28px}
 .carta::after,.invito::after{content:"❄️";position:absolute;top:-16px;right:14px;font-size:28px}
 .carta{border:3px solid var(--oro)}
+/* neve sopra carte e invito */
+.carta::before,.invito::before{content:"";left:6px;right:6px;top:-15px;height:26px;font-size:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 26' preserveAspectRatio='none'%3E%3Cpath d='M0 20 Q8 4 28 11 Q48 0 74 10 Q98 2 122 11 Q146 1 170 10 Q194 3 216 11 Q240 0 264 10 Q288 4 300 18 L300 22 Q290 26 282 22 Q270 30 262 22 L40 22 Q30 30 20 22 Q8 26 0 22 Z' fill='white'/%3E%3C/svg%3E") no-repeat center/100% 100%;
+  filter:drop-shadow(0 2px 1px rgba(0,0,0,.12));z-index:3}
+.carta::after,.invito::after{top:-24px;right:10px;z-index:4}
+/* pupazzo di neve */
+.amico{display:flex;align-items:flex-end;gap:8px}
+.pupazzo{width:76px;height:auto;flex:none;cursor:pointer;overflow:visible;-webkit-user-select:none;user-select:none;display:block}
+.pupazzo .bdx{transform-origin:54px 58px}
+.pupazzo.saluta .bdx{animation:saluta .35s ease-in-out 6 alternate}
+.pupazzo.salta{animation:salta .7s ease-out}
+.pupazzo.no{animation:scuoti .45s}
+@keyframes saluta{from{transform:rotate(0)}to{transform:rotate(-28deg)}}
+@keyframes salta{0%,100%{transform:none}35%{transform:translateY(-22px) rotate(-6deg)}65%{transform:translateY(0) scale(1.06,.94)}}
+.fumetto{position:relative;flex:1;background:#fff;border:2px solid #E6DCC8;border-radius:18px;padding:10px 14px;margin-bottom:34px;font-size:20px;line-height:1.3;color:var(--testo)}
+.fumetto::before{content:"";position:absolute;left:-11px;bottom:12px;border-style:solid;border-width:7px 11px 7px 0;border-color:transparent #E6DCC8 transparent transparent}
+.fumetto::after{content:"";position:absolute;left:-7px;bottom:14px;border-style:solid;border-width:5px 8px 5px 0;border-color:transparent #fff transparent transparent}
+.fumetto.giallo{background:#FFF1C9;border-color:var(--oro)}
+.fumetto.giallo::before{border-right-color:var(--oro)}
+.fumetto.giallo::after{border-right-color:#FFF1C9}
+.fumetto.pop{animation:pop .35s}
+.fumetto.via{visibility:hidden}
+.giardino{margin:0 auto 6px;width:100%;max-width:400px;padding:0 4px}
+.giardino .pupazzo{width:50px}
+.giardino .fumetto{background:rgba(255,255,255,.96);margin-bottom:14px;padding:8px 12px}
+.scena-intro{display:flex;align-items:flex-end;justify-content:center;gap:0}
+.scena-intro .pupazzo{width:70px;margin-right:-8px;margin-bottom:6px}
+.intro .scena-intro svg.casa-intro{width:230px}
+.fin.nuova .num{animation:pop .7s}
+/* slitta */
+.slitta{position:fixed;top:64px;left:0;width:150px;z-index:1;pointer-events:none;opacity:0}
+.slitta.vola{animation:vola 10s linear}
+@keyframes vola{0%{transform:translate(-170px,40px);opacity:.95}50%{transform:translate(45vw,0)}100%{transform:translate(calc(100vw + 30px),26px);opacity:.95}}
+.psst{color:var(--oro-chiaro);text-align:center;font-size:18px;margin:14px 0 0;opacity:.9}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -168,6 +202,18 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 <canvas id="neve" aria-hidden="true"></canvas>
 <canvas id="coriandoli" aria-hidden="true"></canvas>
 <div class="lucine" id="lucine" aria-hidden="true"></div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="pnG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#F1F6FA"/><stop offset="1" stop-color="#C9D9E6"/></radialGradient>
+</defs></svg>
+<div class="slitta" id="slitta" aria-hidden="true"><svg viewBox="0 0 150 46" fill="#FFF3D6">
+  <path d="M4 22 Q6 34 18 34 H44 Q50 34 52 26 L50 22 Z"/><path d="M0 39 H44 Q52 39 53 31" fill="none" stroke="#FFF3D6" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M12 34 V39 M40 34 V39" stroke="#FFF3D6" stroke-width="2"/>
+  <circle cx="24" cy="12" r="4.5"/><path d="M18 22 Q19 15 24 16 Q30 15 31 22 Z"/><path d="M21 9 Q25 2 30 8 L32 6" fill="none" stroke="#FFF3D6" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="38" cy="17" r="6"/>
+  <path d="M50 24 Q80 16 128 12" fill="none" stroke="#FFF3D6" stroke-width="1"/>
+  <g id="renna1" transform="translate(70,6)"><ellipse cx="10" cy="18" rx="11" ry="5"/><path d="M17 16 L22 7 L25.5 8 L21.5 19 Z"/><ellipse cx="25.5" cy="7.5" rx="4.6" ry="3"/><path d="M23 5 L21 -1 M22 2 L19 1 M25.5 5 L27 -2 M26.5 1 L29.5 0" fill="none" stroke="#FFF3D6" stroke-width="1.4" stroke-linecap="round"/><path d="M3 21 L0 30 M6 22 L8 30 M14 22 L12 30 M17 21 L21 29" fill="none" stroke="#FFF3D6" stroke-width="2" stroke-linecap="round"/></g>
+  <g transform="translate(108,2)"><ellipse cx="10" cy="18" rx="11" ry="5"/><path d="M17 16 L22 7 L25.5 8 L21.5 19 Z"/><ellipse cx="25.5" cy="7.5" rx="4.6" ry="3"/><circle cx="30" cy="8" r="1.8" fill="#E53935"/><path d="M23 5 L21 -1 M22 2 L19 1 M25.5 5 L27 -2 M26.5 1 L29.5 0" fill="none" stroke="#FFF3D6" stroke-width="1.4" stroke-linecap="round"/><path d="M3 21 L0 30 M6 22 L8 30 M14 22 L12 30 M17 21 L21 29" fill="none" stroke="#FFF3D6" stroke-width="2" stroke-linecap="round"/></g>
+</svg></div>
 <div class="cumulo" aria-hidden="true"><svg viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 40 Q40 18 90 34 T190 30 T300 36 T400 26 V70 H0 Z" fill="#fff" opacity=".95"/><path d="M0 52 Q60 38 130 50 T260 48 T400 44 V70 H0 Z" fill="#EAF2F7"/></svg></div>
 <main class="app">
   <div class="top">
@@ -178,7 +224,8 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   <!-- INTRO -->
   <section class="schermo attivo" id="s-intro">
     <div class="intro">
-      <svg viewBox="0 0 260 200" aria-hidden="true">
+      <div class="scena-intro"><span id="pz-intro"></span>
+      <svg class="casa-intro" viewBox="0 0 260 200" aria-hidden="true">
         <g transform="translate(10,10)">
         <path d="M100 10 L190 85 L10 85 Z" fill="#B3262E" stroke="#7A3A1E" stroke-width="5" stroke-linejoin="round"/>
         <path d="M24 74 Q60 60 100 64 Q140 60 176 74 L190 85 L10 85 Z" fill="#fff"/>
@@ -201,7 +248,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
           <g class="bulbo"><circle cx="18" cy="26" r="3.5" fill="#E53935"/><circle cx="30" cy="54" r="3.5" fill="#FDD835"/><circle cx="8" cy="82" r="3.5" fill="#1E88E5"/></g>
           <g class="bulbo b2"><circle cx="28" cy="40" r="3.5" fill="#FDD835"/><circle cx="12" cy="66" r="3.5" fill="#E53935"/><circle cx="38" cy="82" r="3.5" fill="#43A047"/></g>
         </g>
-      </svg>
+      </svg></div>
       <h1 id="saluto">Ciao!</h1>
       <p id="sotto-saluto">8 domande su Antonio e Valentina, poi una sorpresa 🎄</p>
       <button class="btn" id="inizia">Inizia ▶</button>
@@ -210,7 +257,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 
   <!-- CASETTA -->
   <section class="schermo" id="s-casa">
-    <p class="istruzione">👆 Tocca la casella che brilla</p>
+    <div class="giardino"><div class="amico"><span id="pz-casa"></span><div class="fumetto" id="fum-casa">👆 Tocca la casella che brilla</div></div></div>
     <div class="casa">
       <svg class="tetto" viewBox="0 0 400 130" aria-hidden="true">
         <rect x="290" y="14" width="34" height="70" fill="#7A3A1E"/>
@@ -224,6 +271,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
       </svg>
       <div class="muro" id="muro"></div>
     </div>
+    <p class="psst" id="psst">❄️ Psst: tocca la neve sullo sfondo!</p>
   </section>
 
   <!-- PROVA -->
@@ -287,7 +335,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
       risposte:["🚆 Su un treno per Pescara","🎓 Alla loro laurea triennale","☕ In un bar di Torino"], giusta:1,
       aiuto:"Aiutino: c'era una corona d'alloro 🌿", ok:"Proprio così! Alla laurea triennale 🎓"},
     {tipo:"quiz", domanda:"Da quando stanno insieme Antonio e Valentina?", icona:"❤️",
-      risposte:["14 febbraio 2023","24 marzo 2022","24 febbraio 2023"], giusta:2,
+      risposte:["11 gennaio 2023","19 febbraio 2023","24 febbraio 2023","9 marzo 2023"], giusta:2,
       aiuto:"Aiutino: non a San Valentino, ma dieci giorni dopo 😉", ok:"Dal 24 febbraio 2023 ❤️"},
     {tipo:"quiz", domanda:"Di dove è Antonio?", icona:"🌊",
       risposte:["Pescara","Bari","Ancona"], giusta:0,
@@ -318,6 +366,55 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   var $ = function(id){return document.getElementById(id);};
   $("saluto").textContent = ospite ? "Ciao " + ospite.nome + "!" : "Ciao!";
   if (g==="p") $("sotto-saluto").textContent = "8 domande su Antonio e Valentina, poi una sorpresa per voi 🎄";
+  function tu(s,p){return g==="p"?p:s;}
+  if (g==="p") $("psst").textContent = "❄️ Psst: toccate la neve sullo sfondo!";
+
+  // ---------- pupazzo di neve ----------
+  function pupazzo(id){
+    var nero="#2A2320", ramo='fill="none" stroke="#6B4226" stroke-width="2.6" stroke-linecap="round"';
+    return '<svg class="pupazzo" id="'+id+'" viewBox="0 0 80 110" role="img" aria-label="Pupazzo di neve">'+
+      '<ellipse cx="40" cy="106" rx="27" ry="4" fill="rgba(0,0,0,.16)"/>'+
+      '<g class="bsx"><path d="M27 58 L8 46 M14 50 L9 43 M12 48 L5 50" '+ramo+'/></g>'+
+      '<g class="bdx"><path d="M53 58 L72 46 M66 50 L71 43 M68 48 L75 50" '+ramo+'/></g>'+
+      '<circle cx="40" cy="84" r="22" fill="url(#pnG)"/><circle cx="40" cy="57" r="16" fill="url(#pnG)"/><circle cx="40" cy="33" r="12.5" fill="url(#pnG)"/>'+
+      '<circle cx="40" cy="53" r="2" fill="'+nero+'"/><circle cx="40" cy="61" r="2" fill="'+nero+'"/><circle cx="40" cy="80" r="2.2" fill="'+nero+'"/><circle cx="40" cy="89" r="2.2" fill="'+nero+'"/>'+
+      '<circle cx="35.5" cy="30" r="1.8" fill="'+nero+'"/><circle cx="44.5" cy="30" r="1.8" fill="'+nero+'"/>'+
+      '<circle cx="32" cy="36" r="2.4" fill="#F4A3A3" opacity=".6"/><circle cx="48" cy="36" r="2.4" fill="#F4A3A3" opacity=".6"/>'+
+      '<path d="M40 32.6 L54 35.4 L40 37 Z" fill="#F08A24"/>'+
+      '<path d="M35 39 Q40 42.6 45 39" fill="none" stroke="'+nero+'" stroke-width="1.5" stroke-linecap="round"/>'+
+      '<path d="M27 43 Q40 49 53 43 L53 47.5 Q40 53 27 47.5 Z" fill="#B3262E"/>'+
+      '<path d="M45 47 L49 62 L44 62.5 L41 48 Z" fill="#B3262E"/><path d="M43.6 58 L49 57.4" stroke="#fff" stroke-width="1.4"/>'+
+      '<rect x="27" y="20" width="26" height="4" rx="2" fill="'+nero+'"/><rect x="31" y="5" width="18" height="16" rx="2" fill="'+nero+'"/><rect x="31" y="15.5" width="18" height="4" fill="#B3262E"/>'+
+      '<circle cx="45.5" cy="17.5" r="2.4" fill="#2E6B52"/><circle cx="48.5" cy="18.6" r="1.7" fill="#E53935"/>'+
+      '</svg>';
+  }
+  function anima(el, cls){
+    if(!el) return;
+    el.classList.remove(cls); el.getBoundingClientRect(); el.classList.add(cls);
+    setTimeout(function(){ el.classList.remove(cls); }, cls==="saluta" ? 2300 : 800);
+  }
+  function parla(f, testo, giallo){
+    f.textContent = testo; f.classList.remove("via");
+    if(giallo) f.classList.add("giallo"); else f.classList.remove("giallo");
+    f.classList.remove("pop"); void f.offsetWidth; f.classList.add("pop");
+  }
+  function centro(el){ var r=el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/3]; }
+  var FRASI = ["Ciao! Io faccio il tifo per "+tu("te","voi")+" ⛄", "Brrr, che freddo qui fuori! ❄️", "Ogni casella è una stella ⭐",
+    tu("Prova a toccare la neve ❄️","Provate a toccare la neve ❄️"), "Il mio naso è una carota vera! 🥕", "Jingle bells, jingle bells... 🎶", "Mi sono messo la sciarpa buona 🧣"];
+  var ISTRUZIONE = tu("👆 Tocca la casella che brilla","👆 Toccate la casella che brilla");
+  $("fum-casa").textContent = ISTRUZIONE;
+  var nFrase = 0, timerFrase = null;
+  function chiacchiera(){
+    var f=$("fum-casa");
+    parla(f, FRASI[nFrase % FRASI.length]); nFrase++;
+    anima($("pz-casa-svg"),"saluta");
+    clearTimeout(timerFrase); timerFrase = setTimeout(function(){ parla(f, ISTRUZIONE); }, 4000);
+  }
+  $("pz-intro").innerHTML = pupazzo("pz-intro-svg");
+  $("pz-casa").innerHTML = pupazzo("pz-casa-svg");
+  $("pz-intro").addEventListener("click", function(){ anima($("pz-intro-svg"),"salta"); var c=centro(this); spruzzo(c[0],c[1],16); tin(); });
+  $("pz-casa").addEventListener("click", function(){ anima($("pz-casa-svg"),"salta"); var c=centro(this); spruzzo(c[0],c[1],16); tin(); chiacchiera(); });
+  setInterval(function(){ if(!document.hidden && $("s-casa").classList.contains("attivo")) chiacchiera(); }, 9000);
 
   // ---------- suono e musica ----------
   // Melodia tradizionale di pubblico dominio (Jingle Bells, 1857), suonata in sintesi con WebAudio.
@@ -391,6 +488,10 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
     try{ var t=ac.currentTime; [1318.5,1760,2093].forEach(function(f,i){ campana(f, t+i*0.09, 0.12, 0.9); }); }catch(e){}
   }
   function bzz(){ try{ if(navigator.vibrate) navigator.vibrate(70);}catch(e){} }
+  function tin(){
+    if(!suonoOn || !ac) return;
+    try{ campana(1900+Math.random()*700, ac.currentTime, 0.05, 0.6); }catch(e){}
+  }
 
   // ---------- stelle ----------
   var fatte = 0;
@@ -398,6 +499,8 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
     var h=""; for(var i=0;i<NSTELLE;i++) h+='<span class="'+(i<fatte?"on":"")+'">⭐</span>';
     $("stelle").innerHTML=h;
     $("stelle").setAttribute("aria-label","Domande completate: "+Math.min(fatte,NSTELLE)+" su "+NSTELLE);
+    // la neve in fondo allo schermo cresce a ogni risposta
+    var cu=document.querySelector(".cumulo"); if(cu) cu.style.height=(70+Math.min(fatte,NSTELLE)*8)+"px";
   }
 
   // ---------- navigazione ----------
@@ -417,11 +520,12 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
     var b=$("muro").querySelectorAll("[data-i]");
     for(var j=0;j<b.length;j++) b[j].addEventListener("click", tocca);
   }
+  var OGGETTI = ["🎁","🔔","🧦","🕯️","🍪","⛄","🦌","🎅"], appenaFatta = -1;
   function stato(i){return i<fatte?"fatta":i===fatte?"prossima":"chiusa";}
   function finestra(i){
     var st=stato(i);
-    var lab = st==="fatta" ? "⭐" : String(i+1);
-    return '<button class="fin '+st+'" data-i="'+i+'" aria-label="Casella '+(i+1)+'"><span class="num">'+lab+'</span></button>';
+    var lab = st==="fatta" ? OGGETTI[i] : String(i+1);
+    return '<button class="fin '+st+(i===appenaFatta?" nuova":"")+'" data-i="'+i+'" aria-label="Casella '+(i+1)+'"><span class="num">'+lab+'</span></button>';
   }
   function portina(){
     var st=stato(8);
@@ -447,15 +551,24 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
     if(p.tipo==="zoom") h+='<img class="zoom" id="zoom" src="'+ZOOM.src+'" alt="Un dettaglio di una foto di casa nostra">';
     h+='<div class="risposte">';
     for(var k=0;k<p.risposte.length;k++) h+='<button class="btn chiaro risp" data-k="'+k+'">'+p.risposte[k]+'</button>';
-    h+='</div><div class="aiuto" id="aiuto">💡 '+p.aiuto+'</div>';
+    h+='</div><div class="amico"><span id="pz-q">'+pupazzo("pz-q-svg")+'</span><div class="fumetto" id="aiuto">'+tu("Tocca la risposta giusta 👆","Toccate la risposta giusta 👆")+'</div></div>';
     h+='<div class="bravo" id="bravo"><div class="grande">⭐</div><h2>'+p.ok+'</h2><button class="btn oro" id="avanti">Avanti ▶</button></div>';
     c.innerHTML=h; mostra("s-prova");
-    var errori=0, bt=c.querySelectorAll(".risp");
+    var errori=0, finita=false, bt=c.querySelectorAll(".risp");
+    function aiutino(){ return "💡 "+p.aiuto+(errori>=2 ? " "+tu("Guarda quella che brilla ✨","Guardate quella che brilla ✨") : ""); }
+    $("pz-q").addEventListener("click", function(){
+      anima($("pz-q-svg"),"salta"); var cc=centro(this); spruzzo(cc[0],cc[1],16); tin();
+      if(finita) return;
+      if(errori) parla($("aiuto"), aiutino(), true); else parla($("aiuto"), tu("Pensaci bene... 🤔","Pensateci bene... 🤔"));
+    });
     for(var q=0;q<bt.length;q++) bt[q].addEventListener("click", function(){
       var k=+this.getAttribute("data-k");
       if(k===p.giusta){
+        finita=true;
+        var cb=centro(this); spruzzo(cb[0], cb[1], lowEnd?18:34, true);
         for(var z=0;z<bt.length;z++) bt[z].style.display="none";
-        $("aiuto").classList.remove("vis");
+        parla($("aiuto"), fg("Bravo! 🎉","Brava! 🎉","Bravi! 🎉","Bravo! 🎉"));
+        anima($("pz-q-svg"),"salta");
         $("bravo").classList.add("vis");
         if(p.tipo==="zoom"){ var zi=$("zoom"); zi.style.opacity=0; setTimeout(function(){ zi.src=ZOOM.piena; zi.style.opacity=1; },300); }
         campanello(); fatte++; disegnaStelle();
@@ -464,15 +577,19 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
       } else {
         bzz(); errori++;
         this.classList.remove("sbagliata"); void this.offsetWidth; this.classList.add("sbagliata");
-        $("aiuto").classList.add("vis");
         if(errori>=2) bt[p.giusta].classList.add("suggerita");
+        parla($("aiuto"), aiutino(), true);
+        anima($("pz-q-svg"),"no");
         var ai=$("aiuto"); if(ai.scrollIntoView) ai.scrollIntoView({behavior:"smooth",block:"nearest"});
       }
     });
   }
-  function tornaCasa(){ disegnaCasa(); mostra("s-casa"); }
+  function tornaCasa(){ appenaFatta = fatte-1; disegnaCasa(); appenaFatta = -1; mostra("s-casa"); }
 
-  $("inizia").addEventListener("click", function(){ if(!sceltoSpento && !suonoOn) accendi(); disegnaCasa(); mostra("s-casa"); });
+  $("inizia").addEventListener("click", function(){
+    if(!sceltoSpento && !suonoOn) accendi(); disegnaCasa(); mostra("s-casa");
+    setTimeout(chiacchiera, 900);
+  });
 
   // ---------- porta ----------
   var lowEnd = (navigator.hardwareConcurrency||4) <= 2;
@@ -550,8 +667,8 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
     var cv=$("neve"), cx=cv.getContext("2d"), W,H, dpr=Math.min(window.devicePixelRatio||1,2), P=[];
     function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
     size(); window.addEventListener("resize", size);
-    var N = lowEnd ? 70 : 150;
-    for(var i=0;i<N;i++){ var c = i%7===0;
+    var N = lowEnd ? 90 : 210;
+    for(var i=0;i<N;i++){ var c = i%6===0;
       P.push({x:Math.random()*W,y:Math.random()*H,r:c?12+Math.random()*10:1.4+Math.random()*3.4,v:c?.5+Math.random()*.6:.4+Math.random()*1.1,o:Math.random()*6,c:c,a:Math.random()*6}); }
     cx.textAlign="center"; cx.textBaseline="middle";
     (function loop(t){
@@ -566,19 +683,57 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   }
   if(!ridotto) neve();
 
-  // ---------- coriandoli ----------
-  function coriandoli(){
-    if(ridotto) return;
-    var cv=$("coriandoli"), cx=cv.getContext("2d"), W=cv.width=innerWidth, H=cv.height=innerHeight, P=[], col=["#C9A24A","#E8D29A","#B3262E","#FFF8EC","#2E6B52"];
-    for(var i=0;i<(lowEnd?60:120);i++) P.push({x:W/2+(Math.random()-.5)*80,y:H*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*13-3,a:Math.random()*6,va:(Math.random()-.5)*.3,c:col[i%col.length],w:6+Math.random()*6});
-    var t0=Date.now();
-    (function loop(){
-      cx.clearRect(0,0,W,H);
-      for(var i=0;i<P.length;i++){var p=P[i]; p.vy+=.35; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.a+=p.va;
-        cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2); cx.restore();}
-      if(Date.now()-t0<4000) requestAnimationFrame(loop); else cx.clearRect(0,0,W,H);
-    })();
+  // ---------- coriandoli e spruzzi di neve ----------
+  var COL=["#C9A24A","#E8D29A","#B3262E","#FFF8EC","#2E6B52"];
+  var CP=[], cAtt=false, ccv=$("coriandoli"), ccx=ccv.getContext("2d"), cW=0, cH=0;
+  function cSize(){
+    var d=Math.min(window.devicePixelRatio||1,2); cW=innerWidth; cH=innerHeight;
+    ccv.width=cW*d; ccv.height=cH*d; ccx.setTransform(d,0,0,d,0,0); ccx.textAlign="center"; ccx.textBaseline="middle";
   }
+  cSize(); window.addEventListener("resize", cSize);
+  function aggiungi(p){ if(ridotto) return; CP.push(p); if(!cAtt){ cAtt=true; requestAnimationFrame(cLoop); } }
+  function cLoop(){
+    ccx.clearRect(0,0,cW,cH);
+    for(var i=CP.length-1;i>=0;i--){ var p=CP[i];
+      p.vy+=p.g; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.a+=p.va; p.t--;
+      if(p.t<=0 || p.y>cH+40){ CP.splice(i,1); continue; }
+      ccx.globalAlpha=Math.min(1,p.t/25);
+      ccx.save(); ccx.translate(p.x,p.y); ccx.rotate(p.a);
+      if(p.k==="c"){ ccx.fillStyle=p.c; ccx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2); }
+      else if(p.k==="o"){ ccx.fillStyle="#fff"; ccx.beginPath(); ccx.arc(0,0,p.w/2,0,6.283); ccx.fill(); }
+      else { ccx.fillStyle="#fff"; ccx.font=p.w+"px sans-serif"; ccx.fillText(p.s,0,0); }
+      ccx.restore();
+    }
+    ccx.globalAlpha=1;
+    if(CP.length) requestAnimationFrame(cLoop); else { cAtt=false; ccx.clearRect(0,0,cW,cH); }
+  }
+  function spruzzo(x,y,n,festa){
+    for(var i=0;i<n;i++){
+      var a=Math.random()*6.283, v=2+Math.random()*4.5, r=Math.random();
+      var k = festa ? (r<.5?"c":r<.8?"o":"s") : (r<.55?"o":"s");
+      aggiungi({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.5,g:.13,a:Math.random()*6,va:(Math.random()-.5)*.2,t:60+Math.random()*40,k:k,
+        w:k==="s"?14+Math.random()*10:k==="o"?4+Math.random()*4:6+Math.random()*6,c:COL[i%COL.length],s:(festa&&i%3===0)?"⭐":"❄"});
+    }
+  }
+  function coriandoli(){
+    for(var i=0;i<(lowEnd?60:120);i++) aggiungi({x:cW/2+(Math.random()-.5)*80,y:cH*.35,vx:(Math.random()-.5)*12,vy:-Math.random()*13-3,g:.35,
+      a:Math.random()*6,va:(Math.random()-.5)*.3,t:240,k:"c",c:COL[i%COL.length],w:6+Math.random()*6});
+  }
+  // tocco sullo sfondo: uno spruzzo di neve
+  document.addEventListener("click", function(e){
+    var t=e.target;
+    while(t && t!==document.body && t!==document){
+      var cl=t.getAttribute && (t.getAttribute("class")||"");
+      if(t.tagName==="BUTTON" || t.tagName==="A" || /pupazzo|vano|fumetto/.test(cl||"")) return;
+      t=t.parentNode;
+    }
+    spruzzo(e.clientX, e.clientY, lowEnd?10:16); tin();
+    var ps=$("psst"); if(ps) ps.style.visibility="hidden";
+  });
+
+  // ---------- slitta che passa nel cielo ----------
+  function slitta(){ var s=$("slitta"); s.classList.remove("vola"); void s.offsetWidth; s.classList.add("vola"); }
+  if(!ridotto){ setTimeout(slitta, 4000); setInterval(function(){ if(!document.hidden) slitta(); }, 24000); }
 
   // ---------- lucine ----------
   (function(){
