@@ -33,7 +33,7 @@ body{
 }
 h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:700;line-height:1.15;margin:0}
 #neve{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.app{overflow-x:hidden;position:relative;z-index:2;max-width:480px;margin:0 auto;padding:12px 16px 28px;min-height:100vh;display:flex;flex-direction:column}
+.app{overflow-x:hidden;position:relative;z-index:2;max-width:480px;margin:0 auto;padding:40px 16px 60px;min-height:100vh;display:flex;flex-direction:column}
 
 /* barra in alto */
 .top{display:flex;align-items:center;gap:10px;min-height:56px}
@@ -63,7 +63,7 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 .intro{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--crema);gap:22px;padding:10px 0}
 .intro h1{font-size:40px;color:#fff}
 .intro p{margin:0;font-size:23px}
-.intro svg{width:210px;height:auto}
+.intro svg{width:260px;height:auto}
 
 /* casetta */
 .istruzione{color:var(--crema);text-align:center;font-size:22px;margin:4px 0 12px}
@@ -147,12 +147,27 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
 .menu{text-align:center;background:#FFF1C9;border-radius:14px;padding:12px;font-size:21px}
 #coriandoli{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 .nascosto{display:none!important}
+/* atmosfera natalizia */
+.lucine{position:fixed;top:0;left:0;right:0;height:44px;z-index:4;pointer-events:none}
+.lucine svg{width:100%;height:100%;display:block}
+.bulbo{animation:lampeggia 1.6s ease-in-out infinite}
+.bulbo.b2{animation-delay:.4s}.bulbo.b3{animation-delay:.8s}.bulbo.b4{animation-delay:1.2s}
+@keyframes lampeggia{0%,100%{opacity:1}50%{opacity:.35}}
+.cumulo{position:fixed;left:0;right:0;bottom:0;height:70px;z-index:1;pointer-events:none}
+.cumulo svg{width:100%;height:100%;display:block}
+.fin::before{content:"";position:absolute;left:-7px;right:-7px;top:-11px;height:14px;background:#fff;border-radius:10px 10px 6px 6px;box-shadow:0 2px 0 rgba(0,0,0,.08);z-index:2}
+.carta,.invito{position:relative}
+.carta::before,.invito::before{content:"❄️";position:absolute;top:-16px;left:14px;font-size:28px}
+.carta::after,.invito::after{content:"❄️";position:absolute;top:-16px;right:14px;font-size:28px}
+.carta{border:3px solid var(--oro)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="neve" aria-hidden="true"></canvas>
 <canvas id="coriandoli" aria-hidden="true"></canvas>
+<div class="lucine" id="lucine" aria-hidden="true"></div>
+<div class="cumulo" aria-hidden="true"><svg viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0 40 Q40 18 90 34 T190 30 T300 36 T400 26 V70 H0 Z" fill="#fff" opacity=".95"/><path d="M0 52 Q60 38 130 50 T260 48 T400 44 V70 H0 Z" fill="#EAF2F7"/></svg></div>
 <main class="app">
   <div class="top">
     <div class="stelle" id="stelle" aria-label="Progressi"></div>
@@ -162,15 +177,29 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
   <!-- INTRO -->
   <section class="schermo attivo" id="s-intro">
     <div class="intro">
-      <svg viewBox="0 0 200 190" aria-hidden="true">
+      <svg viewBox="0 0 260 200" aria-hidden="true">
+        <g transform="translate(10,10)">
         <path d="M100 10 L190 85 L10 85 Z" fill="#B3262E" stroke="#7A3A1E" stroke-width="5" stroke-linejoin="round"/>
         <path d="M24 74 Q60 60 100 64 Q140 60 176 74 L190 85 L10 85 Z" fill="#fff"/>
+        <rect x="132" y="28" width="16" height="30" fill="#7A3A1E"/><rect x="128" y="24" width="24" height="8" rx="3" fill="#fff"/>
         <rect x="28" y="85" width="144" height="95" fill="#F4E6CC" stroke="#7A3A1E" stroke-width="5"/>
-        <rect x="44" y="102" width="34" height="30" rx="4" fill="#E9B949" stroke="#fff" stroke-width="4"/>
-        <rect x="122" y="102" width="34" height="30" rx="4" fill="#E9B949" stroke="#fff" stroke-width="4"/>
+        <g class="bulbo"><circle cx="30" cy="90" r="4" fill="#E53935"/><circle cx="90" cy="90" r="4" fill="#43A047"/><circle cx="150" cy="90" r="4" fill="#FDD835"/></g>
+        <g class="bulbo b2"><circle cx="50" cy="90" r="4" fill="#1E88E5"/><circle cx="110" cy="90" r="4" fill="#E53935"/><circle cx="170" cy="90" r="4" fill="#43A047"/></g>
+        <g class="bulbo b3"><circle cx="70" cy="90" r="4" fill="#FDD835"/><circle cx="130" cy="90" r="4" fill="#1E88E5"/></g>
+        <rect x="44" y="104" width="34" height="30" rx="4" fill="#E9B949" stroke="#fff" stroke-width="4"/>
+        <rect x="122" y="104" width="34" height="30" rx="4" fill="#E9B949" stroke="#fff" stroke-width="4"/>
+        <rect x="40" y="99" width="42" height="7" rx="3" fill="#fff"/><rect x="118" y="99" width="42" height="7" rx="3" fill="#fff"/>
         <path d="M84 180 V140 Q100 124 116 140 V180 Z" fill="#1F4D3A" stroke="#4B2412" stroke-width="4"/>
-        <circle cx="100" cy="146" r="8" fill="none" stroke="#C9A24A" stroke-width="4"/>
-        <rect x="132" y="28" width="16" height="30" fill="#7A3A1E"/>
+        <circle cx="100" cy="148" r="8" fill="none" stroke="#C9A24A" stroke-width="4"/>
+        <path d="M0 180 Q60 170 120 178 T240 176 V190 H0 Z" fill="#fff"/>
+        </g>
+        <g transform="translate(212,70)">
+          <path d="M22 0 L42 34 H32 L46 60 H34 L50 92 H-6 L10 60 H-2 L12 34 H2 Z" fill="#2E6B52" stroke="#163828" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="17" y="92" width="10" height="16" fill="#7A3A1E"/>
+          <path d="M22 -12 L25 -4 L34 -4 L27 1 L30 9 L22 4 L14 9 L17 1 L10 -4 L19 -4 Z" fill="#C9A24A"/>
+          <g class="bulbo"><circle cx="18" cy="26" r="3.5" fill="#E53935"/><circle cx="30" cy="54" r="3.5" fill="#FDD835"/><circle cx="8" cy="82" r="3.5" fill="#1E88E5"/></g>
+          <g class="bulbo b2"><circle cx="28" cy="40" r="3.5" fill="#FDD835"/><circle cx="12" cy="66" r="3.5" fill="#E53935"/><circle cx="38" cy="82" r="3.5" fill="#43A047"/></g>
+        </g>
       </svg>
       <h1 id="saluto">Ciao!</h1>
       <p id="sotto-saluto">Gioca per scoprire una sorpresa 🎄</p>
@@ -189,6 +218,8 @@ h1,h2,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:70
         <path d="M60 106 Q130 86 200 92 Q270 86 340 106 L398 128 L2 128 Z" fill="#fff"/>
         <circle cx="200" cy="62" r="18" fill="#FFF8EC" stroke="#7A3A1E" stroke-width="5"/>
         <text x="200" y="70" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="700" font-size="22" fill="#B3262E">74</text>
+        <path d="M14 116 Q60 124 110 117 T210 117 T310 117 T386 116" fill="none" stroke="#163828" stroke-width="2"/>
+        <g id="gronda"></g>
       </svg>
       <div class="muro" id="muro"></div>
     </div>
@@ -254,26 +285,33 @@ window.ZOOM_FOTO={src:"img/dettaglio.webp",piena:"img/albero.webp",domanda:"Guar
   var ZOOM = window.ZOOM_FOTO || null; // {src, pos:"60% 40%", domanda, risposte, giusta, aiuto, ok}
 
   var PROVE = [
-    {tipo:"quiz", domanda:"A che piano abitiamo?", icona:"🏢",
-      risposte:["1° piano","4° piano","10° piano"], giusta:1,
-      aiuto:"Aiutino: più di tre, meno di cinque 😉", ok:"Esatto! Quarto piano."},
-    {tipo:"quiz", domanda:"Di che colore è il nostro divano nuovo?", icona:"🛋️",
-      risposte:["🟤 Beige","🔴 Rosso","🟢 Verde"], giusta:0,
-      aiuto:"Aiutino: è chiaro, color cappuccino ☕", ok:"Sì! Beige, e diventa anche un letto."},
-    {tipo:"regalo", ok:"Una stellina in regalo! ⭐"},
-    ZOOM ? {tipo:"zoom", domanda:ZOOM.domanda, icona:"🔍", risposte:ZOOM.risposte, giusta:ZOOM.giusta, aiuto:ZOOM.aiuto, ok:ZOOM.ok}
-         : {tipo:"quiz", domanda:"Che cosa abbiamo appena preparato in casa?", icona:"🎄",
-            risposte:["🎄 L'albero di Natale","⛄ Un pupazzo di neve","🎠 Una giostra"], giusta:0,
-            aiuto:"Aiutino: ha le palline colorate", ok:"Proprio lui! L'albero è pronto."},
-    {tipo:"quiz", domanda:"Il nostro tavolo nuovo ha il piano effetto…", icona:"🍽️",
-      risposte:["🪨 Onice, come il marmo","🪵 Legno","🧊 Vetro"], giusta:0,
-      aiuto:"Aiutino: sembra una pietra preziosa ✨", ok:"Bravissimo! Onice, e si allunga per tutti."},
-    {tipo:"regalo", ok:"Un'altra stellina in regalo! ⭐"},
-    {tipo:"quiz", domanda:"Al citofono, che nome cerchi?", icona:"🔔",
-      risposte:["Trentadue","Babbo Natale","Rossi"], giusta:0,
-      aiuto:"Aiutino: è un numero! 😄", ok:"Giusto! Citofono Trentadue."},
+    {tipo:"quiz", domanda:"Che cosa hanno studiato Antonio e Valentina?", icona:"🎓",
+      risposte:["📊 Ingegneria gestionale","🩺 Medicina","⚖️ Giurisprudenza"], giusta:0,
+      aiuto:"Aiutino: tutti e due al Politecnico, tra numeri e aziende", ok:"Esatto! In questa casa abitano due ingegneri gestionali 📐"},
+    {tipo:"quiz", domanda:"Dove ci siamo conosciuti?", icona:"💞",
+      risposte:["🚆 Su un treno per Pescara","🎓 Alla nostra laurea triennale","☕ In un bar di Torino"], giusta:1,
+      aiuto:"Aiutino: c'era una corona d'alloro 🌿", ok:"Proprio così! Alla laurea triennale 🎓"},
+    {tipo:"quiz", domanda:"Da quando stiamo insieme?", icona:"❤️",
+      risposte:["14 febbraio 2023","24 marzo 2022","24 febbraio 2023"], giusta:2,
+      aiuto:"Aiutino: non a San Valentino, ma dieci giorni dopo 😉", ok:"Dal 24 febbraio 2023 ❤️"},
+    {tipo:"quiz", domanda:"Di dove è Antonio?", icona:"🌊",
+      risposte:["Pescara","Bari","Ancona"], giusta:0,
+      aiuto:"Aiutino: Abruzzo, sul mare", ok:"Sì, Pescara! 🌊"},
+    {tipo:"quiz", domanda:"Dove lavora Valentina fino al 31 dicembre?", icona:"💼",
+      risposte:["☕ Lavazza","🔧 Bosch","🍫 Ferrero"], giusta:1,
+      aiuto:"Aiutino: fa anche trapani ed elettrodomestici 🔧", ok:"Bosch! Fino al 31 dicembre 💼"},
+    {tipo:"quiz", domanda:"Dove lavora Antonio?", icona:"🚀",
+      risposte:["🏦 In banca","🎅 Nella fabbrica di Babbo Natale","🚀 All'incubatore del Politecnico (I3P)"], giusta:2,
+      aiuto:"Aiutino: aiuta le startup a crescere", ok:"Esatto! All'I3P, l'incubatore del Politecnico 🚀"},
+    {tipo:"quiz", domanda:"Che viaggio facciamo la settimana prossima?", icona:"✈️",
+      risposte:["Stoccolma","Bratislava","Copenaghen"], giusta:1,
+      aiuto:"Aiutino: è la capitale della Slovacchia", ok:"Si va a Bratislava! ✈️"},
+    {tipo:"quiz", domanda:"Quanti metri quadri è la nostra casa?", icona:"🏠",
+      risposte:["45 m²","52 m²","60 m²"], giusta:1,
+      aiuto:"Aiutino: poco più di 50", ok:"52 m², piccola ma tutta nostra 🏠"},
     {tipo:"porta"}
   ];
+  var NSTELLE = 8;
 
   // ---------- ospite ----------
   function param(n){var m=new RegExp("[?&]"+n+"=([^&#]*)").exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g," ")):"";}
@@ -313,9 +351,9 @@ window.ZOOM_FOTO={src:"img/dettaglio.webp",piena:"img/albero.webp",domanda:"Guar
   // ---------- stelle ----------
   var fatte = 0;
   function disegnaStelle(){
-    var h=""; for(var i=0;i<PROVE.length;i++) h+='<span class="'+(i<fatte?"on":"")+'">⭐</span>';
+    var h=""; for(var i=0;i<NSTELLE;i++) h+='<span class="'+(i<fatte?"on":"")+'">⭐</span>';
     $("stelle").innerHTML=h;
-    $("stelle").setAttribute("aria-label","Caselle aperte: "+fatte+" su "+PROVE.length);
+    $("stelle").setAttribute("aria-label","Domande completate: "+Math.min(fatte,NSTELLE)+" su "+NSTELLE);
   }
 
   // ---------- navigazione ----------
@@ -330,7 +368,7 @@ window.ZOOM_FOTO={src:"img/dettaglio.webp",piena:"img/albero.webp",domanda:"Guar
   function disegnaCasa(){
     var h="";
     for(var i=0;i<6;i++) h+=finestra(i);
-    h+='<div class="fondo">'+finestra(6)+portina()+'<div></div></div><div class="neve-terra" style="grid-column:1/-1"></div>';
+    h+='<div class="fondo">'+finestra(6)+portina()+finestra(7)+'</div><div class="neve-terra" style="grid-column:1/-1"></div>';
     $("muro").innerHTML=h;
     var b=$("muro").querySelectorAll("[data-i]");
     for(var j=0;j<b.length;j++) b[j].addEventListener("click", tocca);
@@ -342,8 +380,8 @@ window.ZOOM_FOTO={src:"img/dettaglio.webp",piena:"img/albero.webp",domanda:"Guar
     return '<button class="fin '+st+'" data-i="'+i+'" aria-label="Casella '+(i+1)+'"><span class="num">'+lab+'</span></button>';
   }
   function portina(){
-    var st=stato(7);
-    return '<button class="portina '+st+'" data-i="7" aria-label="Casella 8, la porta"><span class="ghirl">🎄</span><span class="lab">8</span></button>';
+    var st=stato(8);
+    return '<button class="portina '+st+'" data-i="8" aria-label="La porta di casa"><span class="ghirl">🎄</span><span class="lab">74</span></button>';
   }
   function tocca(e){
     var i=+this.getAttribute("data-i");
@@ -467,13 +505,17 @@ window.ZOOM_FOTO={src:"img/dettaglio.webp",piena:"img/albero.webp",domanda:"Guar
     var cv=$("neve"), cx=cv.getContext("2d"), W,H, dpr=Math.min(window.devicePixelRatio||1,2), P=[];
     function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);}
     size(); window.addEventListener("resize", size);
-    var N = lowEnd ? 30 : 55;
-    for(var i=0;i<N;i++) P.push({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.6,v:.35+Math.random()*.9,o:Math.random()*6});
+    var N = lowEnd ? 70 : 150;
+    for(var i=0;i<N;i++){ var c = i%7===0;
+      P.push({x:Math.random()*W,y:Math.random()*H,r:c?12+Math.random()*10:1.4+Math.random()*3.4,v:c?.5+Math.random()*.6:.4+Math.random()*1.1,o:Math.random()*6,c:c,a:Math.random()*6}); }
+    cx.textAlign="center"; cx.textBaseline="middle";
     (function loop(t){
-      cx.clearRect(0,0,W,H); cx.fillStyle="rgba(255,255,255,.85)";
-      for(var i=0;i<P.length;i++){var p=P[i]; p.y+=p.v; p.x+=Math.sin(t/1600+p.o)*.35;
-        if(p.y>H+5){p.y=-5;p.x=Math.random()*W;}
-        cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill();}
+      cx.clearRect(0,0,W,H);
+      for(var i=0;i<P.length;i++){var p=P[i]; p.y+=p.v; p.x+=Math.sin(t/1600+p.o)*.45; p.a+=.004;
+        if(p.y>H+20){p.y=-20;p.x=Math.random()*W;}
+        if(p.c){ cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.fillStyle="rgba(255,255,255,.9)"; cx.font=p.r+"px sans-serif"; cx.fillText("\u2744",0,0); cx.restore(); }
+        else { cx.fillStyle="rgba(255,255,255,.9)"; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fill(); }
+      }
       requestAnimationFrame(loop);
     })(0);
   }
@@ -492,6 +534,17 @@ window.ZOOM_FOTO={src:"img/dettaglio.webp",piena:"img/albero.webp",domanda:"Guar
       if(Date.now()-t0<4000) requestAnimationFrame(loop); else cx.clearRect(0,0,W,H);
     })();
   }
+
+  // ---------- lucine ----------
+  (function(){
+    var col=["#E53935","#FDD835","#43A047","#1E88E5","#FF7043"], h='<svg viewBox="0 0 400 44" preserveAspectRatio="none"><path d="M0 8 Q25 26 50 8 T100 8 T150 8 T200 8 T250 8 T300 8 T350 8 T400 8" fill="none" stroke="#163828" stroke-width="2"/>';
+    for(var i=0;i<16;i++){ var x=12+i*25, y=8+ (i%2?12:12)*Math.abs(Math.sin((x%50)/50*Math.PI)) ;
+      h+='<g class="bulbo b'+(1+i%4)+'"><rect x="'+(x-2)+'" y="'+(y-1)+'" width="4" height="5" fill="#555"/><ellipse cx="'+x+'" cy="'+(y+10)+'" rx="5" ry="8" fill="'+col[i%col.length]+'"/></g>'; }
+    $("lucine").innerHTML=h+'</svg>';
+    var gr="";
+    for(var k=0;k<15;k++){ var gx=18+k*26; gr+='<circle class="bulbo b'+(1+k%4)+'" cx="'+gx+'" cy="'+(120+ (k%2?3:0))+'" r="5.5" fill="'+col[k%col.length]+'"/>'; }
+    var g0=document.getElementById("gronda"); if(g0) g0.innerHTML=gr;
+  })();
 
   disegnaStelle();
 })();
